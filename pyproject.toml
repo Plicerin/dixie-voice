@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dixie-voice"
+version = "0.1.0"
+description = "Voice interface to Dixie — wake-word / PTT, local Whisper, routes to Claude CLI and wiki handlers."
+requires-python = ">=3.11"
+authors = [{ name = "vrock" }]
+dependencies = [
+    "sounddevice>=0.4.7",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "faster-whisper>=1.0.3",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "silero-vad>=5.1; platform_system != 'Windows' or python_version >= '3.11'",
+]
+
+[project.optional-dependencies]
+wake = ["openwakeword>=0.6.0"]
+tts  = ["piper-tts>=1.2.0"]
+dev  = ["pytest>=8.0", "pytest-mock>=3.14", "ruff>=0.5.0"]
+
+[project.scripts]
+dixie-voice = "dixie_voice.__main__:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,31 @@
+wake_word: "dixie"
+mode: ptt              # "ptt" or "wake"
+
+capture:
+  sample_rate: 16000
+  channels: 1
+  default_duration_sec: 10
+
+transcribe:
+  model: "base.en"     # tiny, base, small, medium, large — add .en for English-only
+  device: "auto"       # "cpu", "cuda", "auto"
+  compute_type: "int8" # int8, int8_float16, float16, float32
+
+router:
+  # Fuzzy match threshold for wiki page opens
+  fuzzy_threshold: 0.75
+
+handlers:
+  note:
+    path: "C:/Users/vrock/wiki/wiki/notes/voice-{date}.md"
+    timestamp_format: "%H:%M"
+  ingest:
+    path: "C:/Users/vrock/wiki/.raw/voice-{timestamp}.md"
+  passthrough:
+    claude_cmd: "claude"
+    extra_args: ["-p"]
+
+tts:
+  enabled: false
+  engine: "piper"
+  voice: "en_US-amy-medium"

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Audio recordings (ephemeral)
+*.wav
+*.mp3
+recordings/
+
+# Whisper model cache
+models/
+~/.cache/huggingface/
+
+# Local config
+config.yaml
+!config.example.yaml
+
+# IDE
+.vscode/
+.idea/
